@@ -56,6 +56,10 @@ replace `u-boot.bin`, `fixup4.dat`, `start4.elf`.
 umount /mnt
 ```
 
+# set SD card to Raspberry Pi 4 and boot it
+
+set SD card to Raspberry Pi 4, and power on!
+
 # dmesg
 
 dmesg (FreeBSD-13.0-CURRENT-arm64-aarch64-RPI3-20200806-r363935.img.xz)
