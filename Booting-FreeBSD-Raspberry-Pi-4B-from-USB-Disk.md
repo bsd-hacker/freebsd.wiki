@@ -4,9 +4,43 @@
 
 # Install FreeBSD to USB Disk
 
+[setup FreeBSD RaspberryPi 4B to boot from SD Card](https://github.com/bsd-hacker/freebsd/wiki/How-to-start-FreeBSD---Raspberry-Pi-4).
+
+Connect USB disk to RaspberryPi 4B.
+
+Boot FreeBSD RaspberryPi 4B
+
 ## do bsdinstall
 
+copy MANIFEST file.
+
+```
+mkdir -p /usr/freebsd-dist
+fetch -o /usr/freebsd-dist/MANIFEST https://download.freebsd.org/ftp/snapshots/arm64/13.0-CURRENT/MANIFEST
+```
+
+do bsdinstall to install FreeBSD to USB disk.
+
+```
+bsdinstall
+```
+
+## mount EFI partition
+
+```
+mount_msdosfs /dev/da0p1 /mnt/mnt
+```
+
 ## Install firmware
+
+## copy /boot/msdos/* to USB disk.
+
+```
+rm -fr /mnt/mnt/EFI
+cp -r /boot/msdos/* /mnt/mnt/.
+```
+
+## replace firmware
 
 ```
 foreach i ( bcm2710-rpi-2-b.dtb bcm2710-rpi-3-b-plus.dtb bcm2710-rpi-3-b.dtb bcm2711-rpi-4-b.dtb bootcode.bin fixup.dat fixup4.dat fixup4cd.dat fixup4db.dat fixup4x.dat fixup_cd.dat fixup_db.dat fixup_x.dat start.elf start4.elf start4cd.elf start4db.elf start4x.elf start_cd.elf start_db.elf start_x.elf overlays/disable-bt.dtbo overlays/mmc.dtbo overlays/pwm.dtbo )
