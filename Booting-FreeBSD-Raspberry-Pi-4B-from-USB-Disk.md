@@ -8,10 +8,38 @@
 
 ## Install firmware
 
+```
+foreach i ( bcm2710-rpi-2-b.dtb bcm2710-rpi-3-b-plus.dtb bcm2710-rpi-3-b.dtb bcm2711-rpi-4-b.dtb bootcode.bin fixup.dat fixup4.dat fixup4cd.dat fixup4db.dat fixup4x.dat fixup_cd.dat fixup_db.dat fixup_x.dat start.elf start4.elf start4cd.elf start4db.elf start4x.elf start_cd.elf start_db.elf start_x.elf overlays/disable-bt.dtbo overlays/mmc.dtbo overlays/pwm.dtbo )
+    fetch -o /mnt/mnt/${i} https://github.com/raspberrypi/firmware/raw/master/boot/${i}
+end
+```
+
 ## replace u-boot.bin
 
 ```
 fetch -o /mnt/mnt/u-boot.bin https://sourceforge.net/projects/rpi4uboot202010-fbsdonly-klaus/files/u-boot.bin/download
+```
+
+## replace u-boot.bin (for 8G model)
+
+```
+fetch --no-verify-peer -o /mnt/mnt/bcm2711-rpi-4-b.dtb https://github.com/bsd-hacker/freebsd_unofficial_files/raw/main/rpi4/bcm2711-rpi-4-b.dtb
+```
+
+## umount file systems on USB disk
+
+```
+umount /mnt/mnt
+zfs umount -a
+umount /mnt
+```
+
+## shutdown and remove SD Card
+
+Shutdown system and remove SD Card.
+
+```
+shutdown -p now
 ```
 
 # Check booting from USB disk
